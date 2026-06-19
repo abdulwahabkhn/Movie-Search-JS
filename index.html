@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineSearch</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header__brand">
+            <span class="header__logo">🎬</span>
+            <span class="header__name">CineSearch</span>
+        </div>
+        <div class="header__search">
+            <div class="search-bar" id="searchBar">
+                <span class="search-bar__icon">🔍</span>
+                <input
+                    type="text"
+                    class="search-bar__input"
+                    id="searchInput"
+                    placeholder="Search movies, series, docs…"
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+                <button class="search-bar__clear" id="clearBtn" aria-label="Clear">✕</button>
+            </div>
+        </div>
+        <nav class="header__nav">
+            <button class="header__nav-btn active" id="navHome">Home</button>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main" id="main">
+
+        <!-- HOME VIEW -->
+        <section class="view" id="homeView">
+            <!-- Hero -->
+            <div class="hero" id="hero">
+                <div class="hero__film-grain"></div>
+                <div class="hero__bg" id="heroBg"></div>
+                <div class="hero__overlay"></div>
+                <div class="hero__content">
+                    <p class="hero__eyebrow" id="heroEyebrow">FEATURED</p>
+                    <h1 class="hero__title" id="heroTitle">Loading…</h1>
+                    <p class="hero__plot" id="heroPlot"></p>
+                    <div class="hero__meta" id="heroMeta"></div>
+                    <div class="hero__actions">
+                        <button class="btn btn--primary" id="heroInfoBtn">ⓘ More Info</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories" id="categories"></div>
+        </section>
+
+        <!-- RESULTS VIEW -->
+        <section class="view hidden" id="resultsView">
+            <div class="results-header">
+                <h2 class="results-header__title" id="resultsTitle">Results</h2>
+            </div>
+            <div class="grid" id="resultsGrid"></div>
+            <div class="load-more" id="loadMoreSection">
+                <button class="btn btn--outline" id="loadMoreBtn">Load More</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== DETAIL MODAL ===== -->
+    <div class="modal" id="detailModal" aria-modal="true" role="dialog">
+        <div class="modal__backdrop" id="modalBackdrop"></div>
+        <div class="modal__box">
+            <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
+            <div class="modal__body" id="modalBody">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
